@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Class Circle: your child's class, in one place</title>
-<meta name="description" content="A private app for the parents of a class. Notices, dates, volunteers, photos and the class list, kept out of the chat. No ads.">
+<title>Class Circle: the class, without the chat scroll</title>
+<meta name="description" content="One private app for the parents of a class, team or club. Notices you will not miss, dates you reply to once for the whole family, jobs you can take in a tap. Free, with no ads.">
 <meta name="theme-color" content="#FBF9F4">
 <link rel="canonical" href="https://classcircle.app/">
-<meta property="og:title" content="Class Circle: your child's class, in one place">
-<meta property="og:description" content="A private app for the parents of a class. Notices, dates, volunteers, photos and the class list, kept out of the chat. No ads.">
+<meta property="og:title" content="Class Circle: the class, without the chat scroll">
+<meta property="og:description" content="One private app for the parents of a class, team or club. Notices you will not miss, dates you reply to once for the whole family, jobs you can take in a tap. Free, with no ads.">
 <meta property="og:url" content="https://classcircle.app/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://classcircle.app/img/share.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6842347933">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -18,57 +23,263 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wide bar">
   <a class="brand" href="/"><img src="/icon.svg" alt="" width="36" height="36">Class Circle</a>
-  <nav aria-label="Main"><a href="/#install">Get the app</a><a href="/support/">Support</a></nav>
+  <nav aria-label="Main"><a class="hide-s" href="/#features">Features</a><a class="hide-s" href="/#private">Privacy</a><a class="hide-s" href="/support/">Support</a><a class="get" href="/#install">Get the app</a></nav>
 </header>
 <main id="main">
-<section class="wide hero">
-  <div>
-    <h1>The class, without the chat&nbsp;scroll.</h1>
-    <p class="lead">Class Circle gives the parents of a class one private place for notices, dates, jobs, photos and who to call. What needs you today is at the top.</p>
-    <div class="stores"><span class="store soon"><small>Coming soon to</small>the App Store</span><span class="store soon"><small>Coming soon to</small>Google Play</span></div>
-    <p class="fine">Free for iPhone and Android. No ads.</p>
-  </div>
-  <div class="phone" role="img" aria-label="An example of the Today screen: a permission slip to read, a costume day tomorrow and a job to volunteer for.">
-    <div aria-hidden="true">
-      <div class="t">Today</div>
-      <div class="k">Needs you</div>
-      <div class="row"><i class="p">SC</i><div><b>Museum trip: read by Friday</b><span>Sunflower Class</span></div></div>
-      <div class="row"><i class="c">SW</i><div><b>Are you coming on Saturday?</b><span>Swim Squad · reply for your family</span></div></div>
-      <div class="k">Tomorrow</div>
-      <div class="row"><i class="a">SC</i><div><b>Costume day</b><span>Bring: costume, water bottle</span></div></div>
-      <div class="row"><i class="s">SC</i><div><b>Cake stall</b><span>You said you would help</span></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-notice" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4.5v-13L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12.5V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v7M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-2.7L3 15.5a1.6 1.6 0 0 1 2.6-1.8L8 16"/></symbol>
+    <symbol id="i-poll" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 16.5v-4M12 16.5v-9M16 16.5v-6"/></symbol>
+    <symbol id="i-qa" viewBox="0 0 24 24"><path d="M15 4H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1v3.5L10 15h5a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M17 9h2a2 2 0 0 1 2 2v7l-3-2.5h-5a2 2 0 0 1-2-2V15"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.3c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2 2.8.8 2.8 2-1.2 2.1-2.8 2.1c-1.3 0-2.4-.6-2.9-1.5M12 6v1.9M12 16v2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3v6h6M8.5 13h7M8.5 17h4.5"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="9" cy="9" r="2"/><path d="m21 15.5-5-5L5 21"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.4 4.5 2.8 4.5 5.9"/></symbol>
+    <symbol id="i-travel" viewBox="0 0 24 24"><rect x="4.5" y="7" width="15" height="13" rx="2.5"/><path d="M9 7V4.5h6V7M9.5 11v5M14.5 11v5"/></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-2.2 9.2a1.5 1.5 0 0 1-1.5 1.1H6.7a1.5 1.5 0 0 1-1.5-1.1z"/><path d="m8 10 4-6 4 6M12 14v3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+    <symbol id="i-pass" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.3 1.7-2 3-2s2.4.7 3 2M14 10h4M14 13.5h3"/></symbol>
+    <symbol id="i-homes" viewBox="0 0 24 24"><path d="M2 12 7 8l5 4M3.5 11v8h7v-8M12 12l5-4 5 4M13.5 11v8h7v-8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M3 21h18M14.5 12h.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M6.5 21v-5.5a5.5 5.5 0 0 1 11 0V21"/></symbol>
+    <symbol id="i-noad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="m4 4 16 16"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  </defs>
+</svg>
+
+<section class="hero">
+  <div class="wide hero-in">
+    <div class="hero-copy">
+      <p class="kicker">For the parents of a class, team or club</p>
+      <h1>The class, without the <span class="mark">chat&nbsp;scroll.</span></h1>
+      <p class="lead">Notices you will not miss. Dates you reply to once for the whole family. Jobs you can take in a tap. Class Circle is one private place for everything the group chat buries.</p>
+      <div class="stores"><a class="store" href="https://apps.apple.com/app/id6842347933"><img src="/img/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store" href="https://play.google.com/store/apps/details?id=app.classcircle"><img src="/img/google-play.png" alt="Get it on Google Play" width="134" height="40"></a></div>
+      <ul class="pluses">
+        <li><svg><use href="#i-check"/></svg>Free</li>
+        <li><svg><use href="#i-check"/></svg>No ads, no trackers</li>
+        <li><svg><use href="#i-check"/></svg>iPhone, iPad and Android</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="glow"></div>
+      <figure class="phone side l"><img src="/img/calendar.webp" alt="" width="720" height="1564"></figure>
+      <figure class="phone side r"><img src="/img/event.webp" alt="" width="720" height="1564"></figure>
+      <figure class="phone front"><img src="/img/today.webp" alt="" width="720" height="1564" fetchpriority="high"></figure>
+      <div class="chip c1"><i class="t-sage"><svg><use href="#i-check"/></svg></i><div><b>Going</b><span>Replied for the whole family</span></div></div>
+      <div class="chip c2"><i class="t-violet"><svg><use href="#i-notice"/></svg></i><div><b>Seen by 17 of 23</b><span>Christmas Fair notice</span></div></div>
     </div>
   </div>
 </section>
-<section class="band"><div class="wide">
-  <h2>Everything a class asks for</h2>
-  <p class="lead" style="margin:0">Each class picks what it uses. The rest stays off.</p>
-  <ul class="grid">
-    <li><h3><em class="p">Notices</em></h3><p>What every family needs to know. Only admins post.</p></li>
-    <li><h3><em class="c">Calendar</em></h3><p>What is on and what to bring. Reply once for the whole family.</p></li>
-    <li><h3><em class="s">Volunteers</em></h3><p>Jobs that need doing, who is doing them, and a reminder the evening before.</p></li>
-    <li><h3><em class="b">Polls</em></h3><p>Settles a date or a choice without a long chat.</p></li>
-    <li><h3><em class="a">Questions</em></h3><p>Ask once. The answer stays where others can find it.</p></li>
-    <li><h3><em class="p">Families</em></h3><p>Who is in the class, allergies, and who can collect. Each family chooses what others see.</p></li>
-    <li><h3><em class="c">Photos</em></h3><p>For the people in the class and nobody else, with the location removed.</p></li>
-    <li><h3><em class="s">Money</em></h3><p>A record of what is being collected. The app never holds or moves it.</p></li>
-    <li><h3><em class="b">And the rest</em></h3><p>Documents, travel plans, and lost and found.</p></li>
-  </ul>
-</div></section>
-<section class="wide trust">
-  <h2>Private by default</h2>
-  <ul>
-    <li>A class code only puts you in a queue. An admin lets each family in.</li>
-    <li>Other families see your phone number and email only if you share them. Class admins see your email.</li>
-    <li>No ads, no trackers, and your details are never sold.</li>
-    <li>Export everything, or delete your account, from inside the app. See <a href="/delete-account/">how to delete your account</a>.</li>
-  </ul>
+
+<section class="before">
+  <div class="wide before-in">
+    <div class="before-head">
+      <h2>Sound familiar?</h2>
+      <p class="lead">The class group chat is lovely for a chat. It is a terrible place to keep a date, a permission slip, or a list of who is bringing what.</p>
+    </div>
+    <div class="swap">
+      <div class="chat" aria-label="An example class group chat">
+        <div class="chat-top"><b>Sunflower Class Parents</b><span>214 unread</span></div>
+        <p class="bub">Hi all, what time is pick-up after the fair? 🙏</p>
+        <p class="bub">Did anyone get the letter about the trip?</p>
+        <p class="bub me">+1</p>
+        <p class="bub">+1</p>
+        <p class="bub">Sorry, which day is costume day again??</p>
+        <p class="bub">Who is doing the cake stall? Is it still 4 people?</p>
+        <p class="bub">Can someone resend the form 😅</p>
+      </div>
+      <ul class="sorted" aria-label="Where each of those goes in Class Circle">
+        <li><i class="t-violet"><svg><use href="#i-qa"/></svg></i><div><b>Asked once, answered once</b><span>“What time is pick-up?” goes in Q&amp;A, where the next parent finds it.</span></div></li>
+        <li><i class="t-coral"><svg><use href="#i-notice"/></svg></i><div><b>A notice with a date to read it by</b><span>The trip letter, and a tap to say you have seen it.</span></div></li>
+        <li><i class="t-blue"><svg><use href="#i-cal"/></svg></i><div><b>On the calendar, with what to bring</b><span>Costume day, a reminder the evening before, and no scrolling back.</span></div></li>
+        <li><i class="t-sage"><svg><use href="#i-hand"/></svg></i><div><b>A list of the places still open</b><span>The cake stall, with who is on it and what is left.</span></div></li>
+      </ul>
+    </div>
+  </div>
 </section>
-<section class="install" id="install"><div class="wide">
-  <h2>Get Class Circle</h2>
-  <p class="lead">Sign in with your email, then join with the code from your class admin.</p>
-  <div class="stores"><span class="store soon"><small>Coming soon to</small>the App Store</span><span class="store soon"><small>Coming soon to</small>Google Play</span></div>
-</div></section>
+
+<section class="features" id="features">
+  <div class="wide">
+    <article class="feat">
+      <div class="stage t-violet"><figure class="phone"><img src="/img/today.webp" alt="The Today screen: a notice to read, a party to reply to and a poll to vote in, then today's costume day and parents' evening." width="720" height="1564" loading="lazy"></figure></div>
+      <div class="feat-copy">
+        <p class="tag t-violet">Today</p>
+        <h2>Open it. See what needs you.</h2>
+        <p>The top of the screen is what is waiting on you: a notice to read, a party to reply to, a poll to vote in. Under that is what is on today.</p>
+        <ul class="ticks">
+          <li>Every class, team and club your children are in, together</li>
+          <li>The things with a deadline come first</li>
+          <li>Nothing to catch up on, nothing to scroll back through</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat flip">
+      <div class="stage t-coral"><figure class="phone"><img src="/img/notice.webp" alt="A notice about the Christmas Fair, seen by 17 of 23 families, with a button to say you have read it." width="720" height="1564" loading="lazy"></figure></div>
+      <div class="feat-copy">
+        <p class="tag t-coral">Notices</p>
+        <h2>Notices that do not get buried.</h2>
+        <p>Class admins post what every family needs to know, with a date to read it by. One tap says you have read it, so nobody has to ask twice.</p>
+        <ul class="ticks">
+          <li>Everyone sees how many have read it</li>
+          <li>Only the admin sees which families have not</li>
+          <li>Comments stay under the notice, not in the chat</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="stage t-blue"><figure class="phone"><img src="/img/event.webp" alt="A class party in five days at Riverside Park, with Going, Maybe and Can't buttons and a pinned question about hats." width="720" height="1564" loading="lazy"></figure></div>
+      <div class="feat-copy">
+        <p class="tag t-blue">Calendar</p>
+        <h2>Reply once for the whole family.</h2>
+        <p>Going, maybe or can't, for everyone in your house at once. The time, the place, directions and what to bring are on the event, and a reminder comes the evening before.</p>
+        <ul class="ticks">
+          <li>Every class on one calendar, in its own colour</li>
+          <li>Events that repeat, like swimming every Friday</li>
+          <li>Questions about the day are answered right there</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat flip">
+      <div class="stage t-sage"><figure class="phone"><img src="/img/volunteers.webp" alt="Volunteer slots for the cake stall, each with how many more people are needed and an I'll do it button." width="720" height="1564" loading="lazy"></figure></div>
+      <div class="feat-copy">
+        <p class="tag t-sage">Volunteers</p>
+        <h2>The cake stall, covered.</h2>
+        <p>Admins list the jobs and how many people each needs. Take a place with one tap, and everyone can see it is covered and what is still open.</p>
+        <ul class="ticks">
+          <li>Slots, limits per family, and who has signed up</li>
+          <li>A reminder the evening before</li>
+          <li>No more “is anyone doing this?”</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="trio-band">
+  <div class="wide">
+    <div class="center-head">
+      <h2>Small things, sorted in a tap.</h2>
+      <p class="lead">The questions that turn into fifty messages in a chat take seconds here.</p>
+    </div>
+    <div class="trio">
+      <figure><div class="phone"><img src="/img/poll.webp" alt="A poll on when the parent social should be, with Monday 14 December leading." width="720" height="1564" loading="lazy"></div>
+        <figcaption><b>Polls</b>Settle a date or a choice without the back and forth.</figcaption></figure>
+      <figure><div class="phone"><img src="/img/qa.webp" alt="Questions and answers: lunch box or snack bag, indoor shoes, pick-up time after the fair." width="720" height="1564" loading="lazy"></div>
+        <figcaption><b>Questions</b>Ask once. The answer stays where the next parent will look.</figcaption></figure>
+      <figure><div class="phone"><img src="/img/calendar.webp" alt="The month of December with events from Sunflower Class and Swim Squad together." width="720" height="1564" loading="lazy"></div>
+        <figcaption><b>One calendar</b>School, swimming and scouts, side by side.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="tools">
+  <div class="wide">
+    <div class="center-head">
+      <p class="tag t-violet">Spaces</p>
+      <h2>Each class turns on what it needs.</h2>
+      <p class="lead">A class, team or club gets its own space. Admins choose the tools it uses, and the rest stays out of the way.</p>
+    </div>
+    <div class="tools-in">
+    <ul class="tool-grid">
+      <li><i class="t-violet"><svg><use href="#i-notice"/></svg></i><b>Notices</b><span>What every family needs to know.</span></li>
+      <li><i class="t-coral"><svg><use href="#i-cal"/></svg></i><b>Calendar</b><span>What is on, where, and what to bring.</span></li>
+      <li><i class="t-coral"><svg><use href="#i-hand"/></svg></i><b>Volunteers</b><span>Jobs, places and who has them.</span></li>
+      <li><i class="t-coral"><svg><use href="#i-poll"/></svg></i><b>Polls</b><span>A date or a choice, settled.</span></li>
+      <li><i class="t-violet"><svg><use href="#i-qa"/></svg></i><b>Q&amp;A</b><span>Answers that stay findable.</span></li>
+      <li><i class="t-amber"><svg><use href="#i-money"/></svg></i><b>Money</b><span>What is collected and spent. The app never holds it.</span></li>
+    </ul>
+    <figure class="phone"><img src="/img/space.webp" alt="The Sunflower Class space: what needs you, then twelve tools from Notices to Group buys." width="720" height="1564" loading="lazy"></figure>
+    <ul class="tool-grid">
+      <li><i class="t-blue"><svg><use href="#i-doc"/></svg></i><b>Documents</b><span>Term dates, forms and lists.</span></li>
+      <li><i class="t-blue"><svg><use href="#i-photo"/></svg></i><b>Photos</b><span>For the class only, with the location removed.</span></li>
+      <li><i class="t-sage"><svg><use href="#i-people"/></svg></i><b>Families</b><span>Who is who, allergies, who can collect.</span></li>
+      <li><i class="t-sage"><svg><use href="#i-travel"/></svg></i><b>Travel</b><span>Let others know when you are away.</span></li>
+      <li><i class="t-blue"><svg><use href="#i-find"/></svg></i><b>Lost &amp; found</b><span>That jumper, back where it belongs.</span></li>
+      <li><i class="t-amber"><svg><use href="#i-basket"/></svg></i><b>Group buys</b><span>One parent orders for many. Pay in your own bank app.</span></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<section class="home">
+  <div class="wide">
+    <div class="center-head">
+      <h2>Made for how families really work.</h2>
+      <p class="lead">More than one grown-up keeps a child's week running. Class Circle lets them all help.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><i class="t-violet"><svg><use href="#i-link"/></svg></i><h3>Pair with your partner</h3><p>Either of you can reply for the family, so it does not all fall to one person.</p></div>
+      <div class="card"><i class="t-amber"><svg><use href="#i-pass"/></svg></i><h3>A helper pass</h3><p>Give a nanny, grandparent or driver the week ahead for a child. They do not need an account.</p></div>
+      <div class="card"><i class="t-sage"><svg><use href="#i-homes"/></svg></i><h3>Two homes, one child</h3><p>Parents who live apart each keep their own household, and both see what their child has on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="private" id="private">
+  <div class="wide private-in">
+    <div>
+      <p class="tag on-dark">Private by default</p>
+      <h2>Your class. Nobody else.</h2>
+      <p class="lead">There are no ads, no trackers, and your details are never sold. Class Circle is built so that the only people who see your family are the families you chose to share with.</p>
+      <a class="text-link" href="/privacy/">Read the privacy policy</a>
+    </div>
+    <ul class="vows">
+      <li><i><svg><use href="#i-door"/></svg></i><div><b>An admin lets each family in</b><span>A class code only puts you in a queue.</span></div></li>
+      <li><i><svg><use href="#i-eye"/></svg></i><div><b>You choose what others see</b><span>Other families see your phone and email only if you share them.</span></div></li>
+      <li><i><svg><use href="#i-child"/></svg></i><div><b>Children do not have accounts</b><span>Class Circle is for the grown-ups.</span></div></li>
+      <li><i><svg><use href="#i-pin"/></svg></i><div><b>Photos lose their location</b><span>The location is taken out of every picture.</span></div></li>
+      <li><i><svg><use href="#i-flag"/></svg></i><div><b>Report or block, in the app</b><span>And a way to raise a child safety concern past the admins.</span></div></li>
+      <li><i><svg><use href="#i-out"/></svg></i><div><b>Take it with you, or delete it</b><span>Export your data or <a href="/delete-account/">delete your account</a> at any time.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="admins">
+  <div class="wide">
+    <div class="center-head">
+      <h2>Running the class? Start in minutes.</h2>
+      <p class="lead">No school sign-up and nothing to pay. Any parent can set up a space.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Create a space</b><span>For a class, a team or a club. Give it a name and turn on what you need.</span></li>
+      <li><b>Share the code</b><span>Post it once in the chat you already have, or at the school gate.</span></li>
+      <li><b>Let each family in</b><span>You see who is asking before they see anyone else. Add other admins to share the work.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wide faq-in">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>What does it cost?</summary><p>Nothing. Class Circle is free, with no ads and no trackers.</p></details>
+      <details><summary>Does the school need to sign up?</summary><p>No. Class Circle is run by parents. It is not an official channel of any school, and teachers do not need to join.</p></details>
+      <details><summary>We already have a group chat. Why add this?</summary><p>Keep the chat for chatting. Class Circle is for the things that need an answer, a reply or a volunteer, and that someone will want to find again next week.</p></details>
+      <details><summary>My children are in several classes and clubs.</summary><p>Join each one. Today and the calendar show them all together, each in its own colour.</p></details>
+      <details><summary>Can I use it for a sports team or a club?</summary><p>Yes. A space works the same for a class, a team, a club or a troop.</p></details>
+      <details><summary>How do I join my child's class?</summary><p>Get the app, sign in with your email, and enter the code from your class admin. If your class is not on Class Circle yet, create a space and share the code.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="wide install-in">
+    <img class="install-icon" src="/icon.svg" alt="" width="88" height="88">
+    <h2>Bring your class in from the chat.</h2>
+    <p class="lead">Sign in with your email, then join with the code from your class admin.</p>
+    <div class="stores"><a class="store" href="https://apps.apple.com/app/id6842347933"><img src="/img/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store" href="https://play.google.com/store/apps/details?id=app.classcircle"><img src="/img/google-play.png" alt="Get it on Google Play" width="134" height="40"></a></div>
+  </div>
+</section>
 
 </main>
 <footer><div class="wide foot">
