@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join a class on Class Circle</title>
+<meta name="description" content="You have been invited to a class. Get the app, then tap the invite link again to join.">
+<meta name="theme-color" content="#FBF9F4">
+<link rel="canonical" href="https://classcircle.app/join/">
+<meta property="og:title" content="Join a class on Class Circle">
+<meta property="og:description" content="You have been invited to a class. Get the app, then tap the invite link again to join.">
+<meta property="og:url" content="https://classcircle.app/join/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://classcircle.app/img/share.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6842347933">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wide bar">
+  <a class="brand" href="/"><img src="/icon.svg" alt="" width="36" height="36">Class Circle</a>
+  <nav aria-label="Main"><a class="hide-s" href="/#features">Features</a><a class="hide-s" href="/#private">Privacy</a><a class="hide-s" href="/support/">Support</a><a class="get" href="/#install">Get the app</a></nav>
+</header>
+<main id="main">
+<article class="invite">
+  <img class="invite-icon" src="/icon.svg" alt="" width="76" height="76">
+  <h1>You have been invited to a class.</h1>
+  <p class="lead">Class Circle is one private app for the parents of a class, team or club: notices, dates, volunteers and who is bringing what. It is free, with no ads.</p>
+
+  <div class="code-box" id="codeBox" hidden>
+    <span>The class code</span>
+    <strong id="code"></strong>
+  </div>
+
+  <div class="stores" id="stores"><a class="store" href="https://apps.apple.com/app/id6842347933"><img src="/img/app-store.svg" alt="Download on the App Store" width="120" height="40"></a><a class="store" href="https://play.google.com/store/apps/details?id=app.classcircle"><img src="/img/google-play.png" alt="Get it on Google Play" width="134" height="40"></a></div>
+
+  <ol class="plan">
+    <li><b>Get the app</b><span>It is free. Sign in with your email, or with a passkey.</span></li>
+    <li><b>Come back and tap this invite link again</b><span>It is still in the message that brought you here. The app then opens your class, ready to join.</span></li>
+    <li><b>A class admin lets you in</b><span>You give your child's first name and ask to join. Until an admin approves you, you see nothing of the class, and nobody sees you.</span></li>
+  </ol>
+
+  <p class="already" id="already" hidden>Already have the app? <a class="btn" id="open" href="#">Open the invite</a></p>
+  <p class="fine" id="byHand" hidden>Or open the app, go to <strong>Spaces</strong>, <strong>Join a class</strong>, and type the code above.</p>
+
+  <p class="fine">Class Circle is run by parents and is not an official school channel. See <a href="/privacy/">how your details are kept</a>, or <a href="/">what the app does</a>.</p>
+</article>
+
+<script>
+// The code is in the link, as it is in the message beside it. It never lets anyone in by itself:
+// the app asks, and a class admin approves. See docs/INVITES.md.
+(function () {
+  var typed = new URLSearchParams(location.search).get('c') || '';
+  // The same reading as the server's: there is no 0 or 1 in a code, so those can only be O and I.
+  var code = typed.toUpperCase().replace(/[\s-]/g, '').replace(/0/g, 'O').replace(/1/g, 'I');
+  var show = function (id) { document.getElementById(id).hidden = false; };
+
+  if (/^[A-Z2-9]{6}$/.test(code)) {
+    document.getElementById('code').textContent = code.slice(0, 3) + ' ' + code.slice(3);
+    show('codeBox');
+    show('byHand');
+    // A universal link does not open the app from inside another app's browser, which is where
+    // WhatsApp puts this page. The app's own scheme does. Three slashes: an empty host, so that
+    // the app is handed the path it expects.
+    document.getElementById('open').href = 'app.classcircle:///join?c=' + code;
+    show('already');
+  }
+
+  // Only the store for the phone in their hand. Apple's badge is first, Google's second.
+  var ua = navigator.userAgent;
+  var apple = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var stores = document.getElementById('stores');
+  if (apple) stores.className += ' one-apple';
+  else if (/Android/.test(ua)) stores.className += ' one-google';
+})();
+</script>
+
+</main>
+<footer><div class="wide foot">
+  <p>Class Circle is made by Geewax Technology Pte Ltd, Singapore. It is run by parents and is not an official school channel.</p>
+  <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/safety/">Community and child safety</a><a href="/delete-account/">Delete your account</a><a href="/support/">Support</a></nav>
+</div></footer>
+</body>
+</html>
